@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Кожакин Дима | Портфолио</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #ff6b8b;
+            --secondary: #6a5af9;
+            --accent: #00d4aa;
+            --dark: #1a1a2e;
+            --light: #f8f9fa;
+            --anime-blue: #4a7bff;
+            --anime-pink: #ff7eb3;
+            --anime-yellow: #ffcc4d;
+        }
+
+        body {
+            background-color: #0f0f1e;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(106, 90, 249, 0.15) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(255, 107, 139, 0.15) 0%, transparent 20%);
+            color: var(--light);
+            line-height: 1.6;
+            overflow-x: hidden;
+            min-height: 100vh;
+            padding-bottom: 50px;
+        }
+
+        /* Аниме-стили */
+        .anime-title {
+            font-family: 'Arial Rounded MT Bold', 'Arial', sans-serif;
+            text-shadow: 3px 3px 0px rgba(0, 0, 0, 0.2);
+            position: relative;
+            display: inline-block;
+        }
+
+        .anime-title::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--anime-pink), var(--anime-blue));
+            border-radius: 3px;
+        }
+
+        .anime-card {
+            border-radius: 15px;
+            border: 2px solid;
+            border-image: linear-gradient(45deg, var(--anime-blue), var(--anime-pink)) 1;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .anime-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(106, 90, 249, 0.3);
+        }
+
+        .anime-btn {
+            background: linear-gradient(45deg, var(--anime-blue), var(--anime-pink));
+            border: none;
+            border-radius: 50px;
+            padding: 12px 30px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .anime-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(106, 90, 249, 0.4);
+        }
+
+        .anime-btn::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, var(--anime-pink), var(--anime-blue));
+            transition: left 0.5s ease;
+            z-index: -1;
+        }
+
+        .anime-btn:hover::after {
+            left: 0;
+        }
+
+        /* Анимации */
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        @keyframes glow {
+            0%, 100% { box-shadow: 0 0 10px rgba(106, 90, 249, 0.5); }
+            50% { box-shadow: 0 0 20px rgba(106, 90, 249, 0.8); }
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(-50px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        @keyframes sparkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+
+        /* Заголовок */
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(180deg, rgba(26, 26, 46, 0.95) 0%, rgba(15, 15, 30, 0.8) 100%);
+            border-bottom: 3px solid;
+            border-image: linear-gradient(90deg, var(--anime-pink), var(--anime-blue)) 1;
+            animation: fadeIn 1.5s ease-out;
+        }
+
+        .header-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+            background: linear-gradient(45deg, var(--anime-pink), var(--anime-blue), var(--accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: pulse 3s infinite;
+        }
+
+        .header-content .subtitle {
+            font-size: 1.5rem;
+            color: #aaa;
+            margin-bottom: 20px;
+        }
+
+        .avatar-container {
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, var(--anime-blue), var(--anime-pink));
+            padding: 5px;
+            animation: float 6s ease-in-out infinite, glow 3s ease-in-out infinite;
+        }
+
+        .avatar {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background-color: var(--dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: white;
+        }
+
+        /* Основной контент */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            margin: 60px 0;
+            animation: slideIn 1s ease-out;
+        }
+
+        section:nth-child(even) {
+            animation-direction: reverse;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            color: var(--anime-yellow);
+            display: flex;
+            align-items: center;
+        }
+
+        .section-title i {
+            margin-right: 15px;
+            color: var(--anime-pink);
+        }
+
+        .intro-text {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            background-color: rgba(26, 26, 46, 0.7);
+            padding: 25px;
+            border-radius: 15px;
+            border-left: 5px solid var(--anime-blue);
+            line-height: 1.8;
+        }
+
+        /* Карточки */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .card {
+            background-color: rgba(26, 26, 46, 0.8);
+            padding: 25px;
+            border-radius: 15px;
+            transition: transform 0.3s ease;
+        }
+
+        .card h3 {
+            color: var(--anime-blue);
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .card h3 i {
+            margin-right: 10px;
+            color: var(--anime-pink);
+        }
+
+        .card ul {
+            padding-left: 20px;
+            margin-top: 15px;
+        }
+
+        .card li {
+            margin-bottom: 8px;
+            position: relative;
+        }
+
+        .card li::before {
+            content: '▶';
+            color: var(--anime-pink);
+            position: absolute;
+            left: -15px;
+            font-size: 0.8rem;
+        }
+
+        /* Специальные блоки */
+        .highlight-box {
+            background: linear-gradient(45deg, rgba(106, 90, 249, 0.2), rgba(255, 126, 179, 0.2));
+            border-radius: 15px;
+            padding: 25px;
+            margin: 30px 0;
+            border: 1px solid rgba(106, 90, 249, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .highlight-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--anime-pink), var(--anime-blue));
+        }
+
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .tech-item {
+            background-color: rgba(106, 90, 249, 0.2);
+            padding: 10px 20px;
+            border-radius: 50px;
+            border: 1px solid rgba(106, 90, 249, 0.5);
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .tech-item:hover {
+            background-color: rgba(106, 90, 249, 0.4);
+            transform: scale(1.05);
+        }
+
+        /* Футер */
+        footer {
+            text-align: center;
+            margin-top: 60px;
+            padding: 30px;
+            background-color: rgba(26, 26, 46, 0.9);
+            border-top: 1px solid rgba(106, 90, 249, 0.3);
+            border-radius: 20px 20px 0 0;
+        }
+
+        .motto {
+            font-size: 1.5rem;
+            font-style: italic;
+            color: var(--anime-yellow);
+            margin-bottom: 20px;
+            padding: 15px;
+            background-color: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+            animation: sparkle 2s infinite;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .header-content h1 {
+                font-size: 2.5rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .card-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .avatar-container {
+                width: 120px;
+                height: 120px;
+            }
+            
+            .avatar {
+                font-size: 3rem;
+            }
+        }
+
+        /* Декоративные элементы */
+        .floating-element {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background-color: var(--anime-pink);
+            border-radius: 50%;
+            opacity: 0.7;
+            z-index: -1;
+            animation: float 5s infinite ease-in-out;
+        }
+
+        .floating-element:nth-child(odd) {
+            background-color: var(--anime-blue);
+            animation-delay: 1s;
+            animation-duration: 7s;
+        }
+
+        .floating-element:nth-child(even) {
+            animation-delay: 2s;
+            animation-duration: 6s;
+        }
+    </style>
+</head>
+<body>
+    <!-- Декоративные элементы -->
+    <div class="floating-element" style="top: 10%; left: 5%;"></div>
+    <div class="floating-element" style="top: 20%; right: 10%; width: 30px; height: 30px;"></div>
+    <div class="floating-element" style="bottom: 15%; left: 8%; width: 25px; height: 25px;"></div>
+    <div class="floating-element" style="top: 40%; right: 5%;"></div>
+    <div class="floating-element" style="bottom: 30%; right: 15%;"></div>
+
+    <!-- Заголовок -->
+    <header>
+        <div class="header-content">
+            <div class="avatar-container">
+                <div class="avatar">
+                    <i class="fas fa-robot"></i>
+                </div>
+            </div>
+            <h1 class="anime-title">Кожакин Дима</h1>
+            <div class="subtitle">Юный исследователь мифологии и цифровых технологий</div>
+            <div style="margin-top: 20px;">
+                <span class="tech-item">10 лет</span>
+                <span class="tech-item">Каменск-Уральский</span>
+                <span class="tech-item">Ученик школы</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Основное содержимое -->
+    <div class="container">
+        <!-- Введение -->
+        <section id="intro">
+            <h2 class="section-title"><i class="fas fa-star"></i> Приветствие!</h2>
+            <div class="intro-text anime-card">
+                <p>Привет! Меня зовут Дима. Я живу в городе с красивым и сильным названием — Каменск-Уральский. Мне нравится, что в наше время можно, сидя у себя дома, изучать что угодно: от древних легенд до самых новых технологий. И именно этим я и занимаюсь!</p>
+                <p>Моё портфолио — это цифровой дневник моих увлечений, исследований и экспериментов. Добро пожаловать в мой мир, где древние мифы встречаются с искусственным интеллектом!</p>
+            </div>
+        </section>
+
+        <!-- Мифология -->
+        <section id="mythology">
+            <h2 class="section-title"><i class="fas fa-dragon"></i> Моя страсть — Мифология всего мира</h2>
+            <div class="intro-text">
+                <p>Я считаю, что мифы — это инструкция к пониманию всего человечества. Через них можно узнать, о чём мечтали, чего боялись и во что верили люди в разных уголках планеты.</p>
+            </div>
+            
+            <div class="card-grid">
+                <div class="card anime-card">
+                    <h3><i class="fas fa-globe-asia"></i> Мои исследования</h3>
+                    <p>Я читаю и сравниваю мифы:</p>
+                    <ul>
+                        <li>Древней Греции и Рима</li>
+                        <li>Скандинавские саги</li>
+                        <li>Славянские предания</li>
+                        <li>Легенды Египта и Китая</li>
+                        <li>И многие другие!</li>
+                    </ul>
+                </div>
+                
+                <div class="card anime-card">
+                    <h3><i class="fas fa-torii-gate"></i> Особый интерес — Япония</h3>
+                    <p>Моя любимая мифология — <strong>японская</strong>! Меня завораживает:</p>
+                    <ul>
+                        <li>Мир <strong>ками</strong> (духов и богов)</li>
+                        <li>Храбрые самураи и воины</li>
+                        <li><strong>Кицуне</strong> (лисы-оборотни)</li>
+                        <li><strong>Тануки</strong> (еноты-оборотни)</li>
+                        <li>Богиня солнца Аматэрасу</li>
+                    </ul>
+                </div>
+                
+                <div class="card anime-card">
+                    <h3><i class="fas fa-project-diagram"></i> Мои проекты</h3>
+                    <p>Над чем я работаю:</p>
+                    <ul>
+                        <li>Сравнительная таблица "Боги грома в разных мифологиях"</li>
+                        <li>Коллекция рисунков японских мифических существ</li>
+                        <li>Доклад: "Почему в японских мифах так много духов природы?"</li>
+                        <li>Иллюстрированный справочник по ёкаям</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Технологии -->
+        <section id="technology">
+            <h2 class="section-title"><i class="fas fa-robot"></i> Мои технологические эксперименты</h2>
+            <div class="intro-text">
+                <p>Я не только погружаюсь в прошлое, но и смотрю в будущее. Мне нравится создавать полезные цифровые вещи и изучать, как работает искусственный интеллект.</p>
+            </div>
+            
+            <div class="highlight-box">
+                <h3 style="color: var(--anime-pink); margin-bottom: 15px;"><i class="fas fa-microphone-alt"></i> 1. Обучение голосового помощника</h3>
+                <p><strong>Цель:</strong> Научить помощника (Алиса, Siri и др.) понимать сложные запросы, отвечать фактами из мифологии или помогать с уроками.</p>
+                <p><strong>Что я делаю:</strong> Изучаю, как формируются команды, тестирую разные варианты вопросов, чтобы получить максимально точный и полезный ответ.</p>
+                
+                <div class="tech-stack">
+                    <span class="tech-item">Голосовые команды</span>
+                    <span class="tech-item">Диалоговые системы</span>
+                    <span class="tech-item">Обработка запросов</span>
+                </div>
+            </div>
+            
+            <div class="highlight-box">
+                <h3 style="color: var(--anime-blue); margin-bottom: 15px;"><i class="fas fa-brain"></i> 2. Изучение нейросетей</h3>
+                <p><strong>Цель:</strong> Использовать искусственный интеллект как инструмент для творчества и учёбы.</p>
+                <p><strong>Что я делаю:</strong></p>
+                <ul>
+                    <li>Генерирую изображения по описаниям мифических существ</li>
+                    <li>Пишу с помощью нейросети начало сказки в японском стиле</li>
+                    <li>Задаю сложные вопросы по истории или науке</li>
+                    <li>Экспериментирую с разными ИИ-инструментами</li>
+                </ul>
+                
+                <div class="tech-stack">
+                    <span class="tech-item">ChatGPT</span>
+                    <span class="tech-item">Midjourney</span>
+                    <span class="tech-item">Генерация изображений</span>
+                    <span class="tech-item">Текстовые модели</span>
+                </div>
+            </div>
+            
+            <div class="highlight-box">
+                <h3 style="color: var(--accent); margin-bottom: 15px;"><i class="fas fa-database"></i> 3. Цифровая база для школьника</h3>
+                <p><strong>Цель:</strong> Систематизировать все школьные знания и увлечения в одном удобном месте.</p>
+                <p><strong>Что это может быть:</strong> Сайт, блог или интерактивная платформа с:</p>
+                <ul>
+                    <li>Конспектами по основным предметам</li>
+                    <li>Библиотекой найденных мифов с ссылками</li>
+                    <li>Словарём терминов по мифологии и IT</li>
+                    <li>Галереей созданных с помощью нейросетей изображений</li>
+                    <li>Полезными ссылками и ресурсами для учёбы</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Цели и мечты -->
+        <section id="goals">
+            <h2 class="section-title"><i class="fas fa-bullseye"></i> Мои цели и мечты</h2>
+            
+            <div class="card-grid">
+                <div class="card anime-card">
+                    <h3><i class="fas fa-calendar-check"></i> На ближайший год</h3>
+                    <ul>
+                        <li>Создать свой первый сайт-визитку с этим портфолио</li>
+                        <li>Написать большую сравнительную статью про драконов Востока и Запада</li>
+                        <li>Освоить основы программирования на Python</li>
+                        <li>Создать простого чат-бота по мифологии</li>
+                    </ul>
+                </div>
+                
+                <div class="card anime-card">
+                    <h3><i class="fas fa-graduation-cap"></i> На будущее</h3>
+                    <ul>
+                        <li>Стать специалистом, который соединяет гуманитарные знания с современными технологиями</li>
+                        <li>Создавать образовательные приложения или игры</li>
+                        <li>Разработать ИИ-помощника для изучения мифологии</li>
+                        <li>Писать статьи и исследования на стыке технологий и культуры</li>
+                    </ul>
+                </div>
+                
+                <div class="card anime-card">
+                    <h3><i class="fas fa-star-and-crescent"></i> Мечты</h3>
+                    <ul>
+                        <li>Побывать в Японии и увидеть места, связанные с древними легендами</li>
+                        <li>Посетить технологические выставки и конференции по ИИ</li>
+                        <li>Создать свою коллекцию цифрового искусства по мотивам мифов</li>
+                        <li>Разработать собственную мифологическую вселенную</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Контакты и финал -->
+        <footer>
+            <div class="motto">"Из каменного города — в цифровое будущее, с картой древних мифов в руках!"</div>
+            
+            <div style="margin-bottom: 20px;">
+                <h3 style="color: var(--anime-pink); margin-bottom: 15px;">Контакты (под контролем родителей)</h3>
+                <div class="tech-stack" style="justify-content: center;">
+                    <span class="tech-item"><i class="fas fa-city"></i> Каменск-Уральский, Свердловская область</span>
+                    <span class="tech-item"><i class="fas fa-user-graduate"></i> Ученик школы</span>
+                </div>
+            </div>
+            
+            <div style="margin-top: 30px;">
+                <button class="anime-btn" onclick="showMessage()">
+                    <i class="fas fa-paper-plane"></i> Отправить сообщение
+                </button>
+                <p style="margin-top: 15px; font-size: 0.9rem; color: #aaa;">© 2023 Портфолио Кожакина Димы. Все права защищены.</p>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Анимации при прокрутке
+        document.addEventListener('DOMContentLoaded', function() {
+            const observerOptions = {
+                threshold: 0.1
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.animation = 'fadeIn 1s ease-out forwards';
+                    }
+                });
+            }, observerOptions);
+            
+            // Наблюдаем за всеми секциями
+            document.querySelectorAll('section').forEach(section => {
+                observer.observe(section);
+            });
+            
+            // Запускаем анимацию плавающих элементов
+            const floatingElements = document.querySelectorAll('.floating-element');
+            floatingElements.forEach(el => {
+                // Случайная задержка для каждого элемента
+                const delay = Math.random() * 5;
+                el.style.animationDelay = `${delay}s`;
+            });
+        });
+        
+        function showMessage() {
+            alert("Спасибо за интерес к моему портфолио! Для связи со мной обратитесь к моим родителям через школьного учителя. Буду рад новым идеям и проектам!");
+        }
+        
+        // Эффект печатания для заголовка
+        const title = document.querySelector('.anime-title');
+        const originalText = title.textContent;
+        title.textContent = '';
+        
+        let i = 0;
+        function typeWriter() {
+            if (i < originalText.length) {
+                title.textContent += originalText.charAt(i);
+                i++;
+                setTimeout(typeWriter, 100);
+            }
+        }
+        
+        // Запускаем эффект печатания после загрузки страницы
+        setTimeout(typeWriter, 1000);
+    </script>
+</body>
+</html>
